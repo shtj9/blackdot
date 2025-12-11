@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate-key="document_title">BLACK DOT - Audio Violence Protocol</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* Custom font import - Roboto Mono for an intentional low-fidelity/terminal aesthetic */
+        @import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700;900&display=swap');
+
+        /* Black Dot Hues: Deep Black and Aggressive Neon Green */
+        :root {
+            --color-accent: #00FF00; /* Neon Green */
+            --color-dark-bg: #101010; /* Near Black */
+            --color-text: #E0E0E0; /* Off-White/Gray for screen display */
+            --color-darker-bg: #000000; /* Absolute Black */
+        }
+
+        body {
+            font-family: 'Roboto Mono', monospace;
+            /* Harsh, digital, static background */
+            background-color: var(--color-darker-bg);
+            color: var(--color-text);
+            position: relative;
+            z-index: 0;
+            overflow-x: hidden;
+            text-align: justify;
+            /* Minimalist grid overlay for terminal feel */
+            background-image: linear-gradient(to right, #00FF001A 1px, transparent 1px), linear-gradient(to bottom, #00FF001A 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* Style for headings - aggressive, boxed, and neon */
+        h2 {
+            position: relative;
+            padding: 0.5rem 0;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            font-weight: 900;
+            color: var(--color-accent);
+            border: 2px solid var(--color-accent); /* Hard border */
+            padding-left: 1rem;
+            box-shadow: 4px 4px 0px var(--color-accent); /* Harsh drop shadow */
+        }
+
+        /* Style for buttons/links - intentionally blocky and high-contrast */
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--color-accent);
+            color: var(--color-darker-bg); /* Dark text on neon button */
+            padding: 1rem 1.5rem;
+            border-radius: 0; /* Boxy */
+            text-transform: uppercase;
+            font-weight: 700;
+            transition: all 0.1s ease;
+            border: 3px solid var(--color-darker-bg);
+            box-shadow: 6px 6px 0px #FF00FF; /* Obnoxious magenta shadow */
+        }
+        .btn-primary:hover {
+            background-color: #00AA00; /* Darker neon on hover */
+            box-shadow: 8px 8px 0px #FF00FF;
+            transform: translate(-2px, -2px); /* Simulate button press offset */
+        }
+
+        /* Language switcher styles */
+        .lang-switcher button {
+            padding: 0.5rem 0.75rem;
+            border-radius: 0;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            background-color: var(--color-darker-bg);
+            color: var(--color-accent);
+            border: 2px dashed var(--color-accent); /* Dashed border for extra grunge */
+        }
+        .lang-switcher button.active {
+            background-color: var(--color-accent);
+            color: var(--color-darker-bg);
+            box-shadow: 0 0 8px rgba(0, 255, 0, 0.8);
+        }
+
+        /* Custom Box for Content */
+        .content-box {
+            background-color: var(--color-dark-bg);
+            border: 4px solid var(--color-accent); /* Aggressive outline */
+            border-radius: 0;
+            box-shadow: 10px 10px 0px #FF00FF, 10px 10px 0px 3px var(--color-accent); /* Double shadow for glitch effect */
+        }
+        
+        /* Low-Effort Band Logo (Black Circle) */
+        .black-dot-logo {
+            width: 150px;
+            height: 150px;
+            background-color: #000000;
+            border: 8px solid var(--color-accent);
+            border-radius: 50%;
+            margin: 0 auto 2rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--color-accent);
+            font-weight: 900;
+            text-shadow: 0 0 10px var(--color-accent);
+            animation: pulse 1.5s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+            to {
+                transform: scale(1.05);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    
+    <!-- Language Switcher -->
+    <div class="lang-switcher fixed top-4 right-4 z-50 flex space-x-2">
+        <button id="lang-en" class="active" onclick="switchLanguage('en')">EN</button>
+        <button id="lang-sr" onclick="switchLanguage('sr')">SR</button>
+    </div>
+
+    <!-- Main Content Container with Ugly Design -->
+    <div class="max-w-4xl w-full space-y-12 content-box p-8 sm:p-12">
+        
+        <!-- Header / Logo --><div class="text-center">
+            <h1 class="text-6xl sm:text-7xl font-extrabold mb-4" style="color: var(--color-accent);">
+                BLACK DOT
+            </h1>
+            <div class="black-dot-logo">
+                <i class="fas fa-circle"></i>
+            </div>
+            
+            <p class="text-xl sm:text-2xl font-light text-red-500 mb-8 uppercase italic" data-translate-key="showcase_subtitle"></p>
+
+            <!-- Mandatory Summary -->
+            <div class="mt-8 mb-8 mx-auto max-w-3xl border-y-4 border-dashed border-[--color-accent] py-4">
+                <p class="text-base leading-relaxed text-[--color-text] font-medium" 
+                   data-translate-key="band_summary">
+                    Black Dot is a two-piece Serbian Doom unit focused on delivering maximum sonic low-end devastation with minimum effort. Featuring a drummer who just hits things, and a bassist/vocalist who uses *three separate amplifiers* to sound like a monolithic wall of bass and fuzz-ridden guitar simultaneously. Mandatory listening for riff worshipers and those who enjoy being flattened by sound.
+                </p>
+            </div>
+            
+            <!-- Key Links / Downloads -->
+            <div class="text-center mt-8">
+                <div class="flex flex-col sm:flex-row sm:space-x-6 space-y-6 sm:space-y-0 justify-center items-center">
+                    <!-- Tech Rider Button (Intentional Placeholder Link) -->
+                    <a href="#" class="btn-primary w-full sm:w-auto" data-translate-key="tech_rider_button">
+                        <i class="fas fa-file-invoice mr-2"></i> TECH RIDER (MANDATORY)
+                    </a>
+                    <!-- Download Photos Button -->
+                    <a href="#" class="btn-primary w-full sm:w-auto" data-translate-key="download_button">
+                        <i class="fas fa-camera mr-2"></i> LO-RES PRESS KIT
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Biography Section -->
+        <section>
+            <h2 class="text-3xl" data-translate-key="biography_heading">ORIGIN: LOW-EFFORT DOOM</h2>
+                <p class="mt-6 text-lg leading-relaxed" data-translate-key="biography_part1">
+                    Formed in the darkest corners of Novi Sad, Serbia, Black Dot exists only to prove that volume is a valid substitute for complexity. The project was conceived in Soundbubble Studio by Ivan Krstić, who, armed with only a bass, decided to conquer the frequency spectrum by over-amplifying everything.
+                </p>
+                <p class="mt-4 text-lg leading-relaxed" data-translate-key="biography_part2">
+                    Recruiting Aleksandar Marin on drums—mostly because he knew how to count to four—the band quickly developed their signature sound: slow, oppressive, and loud. They don't have time for your polished production or clean tones. This is pure, unadulterated, basement sludge for the terminally online.
+                </p>
+        </section>
+
+        <!-- Sound & Influences Section -->
+        <section>
+            <h2 class="text-3xl" data-translate-key="sound_influences_heading">THE RIFF & THE SETUP</h2>
+                <p class="mt-6 text-lg leading-relaxed text-[--color-text]">
+                    <strong class="text-[--color-accent] text-2xl" data-translate-key="sound_part1_bold_title">The Tri-Amp Fuzz Protocol:</strong> <span data-translate-key="sound_influences_part1">The core of Black Dot's sound is the monolithic bass rig. Ivan splits his signal: one line goes to a crushing bass amp for the sub-low foundation, and the other two lines hit separate guitar amps, drenched in high-gain fuzz and octave pedals, creating the guitar-like melody and grit. The result is a sound so massive it registers as a seismic event.</span>
+                </p>
+                <p class="mt-4 text-lg leading-relaxed" data-translate-key="sound_influences_part2">
+                    Influences include the mandatory slowness of Sleep, the raw aggression of Electric Wizard, and the sheer volume of Sunn O))). We also sometimes listen to terrible old memes on repeat while writing.
+                </p>
+        </section>
+
+        <!-- Lineup and Genre Section (Stacked) -->
+        <section class="space-y-8">
+            <div>
+                <h2 class="text-3xl" data-translate-key="lineup_heading">LURKERS</h2>
+                <ul class="list-none text-lg mt-4 space-y-2 border-l-4 border-dashed border-gray-500 pl-4">
+                    <li class="text-red-400 font-bold">I.K. // Ivan Krstić: <span class="text-[--color-accent]">Bass, Vocals, 3 Amps (The Wall)</span></li>
+                    <li class="text-red-400 font-bold">A.M. // Aleksandar Marin: <span class="text-[--color-accent]">Drums (The Hammer)</span></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="text-3xl" data-translate-key="genre_heading">DEGENERACY CLASSIFICATION</h2>
+                <ul class="list-none text-lg mt-4 space-y-2 border-l-4 border-dashed border-gray-500 pl-4">
+                    <li class="text-red-400 font-bold" data-translate-key="genre_list_1">SLUDGE DOOM</li>
+                    <li class="text-red-400 font-bold" data-translate-key="genre_list_2">STONER</li>
+                    <li class="text-red-400 font-bold" data-translate-key="genre_list_3">HIGH VOLUME</li>
+                    <li class="text-red-400 font-bold" data-translate-key="genre_list_4">LOW EFFORT</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Videos Section -->
+        <section>
+            <h2 class="text-3xl" data-translate-key="watch_listen_heading">AUDIO VIOLENCE</h2>
+            <div class="grid grid-cols-1 gap-6 mt-4">
+                <!-- Video 1 Placeholder -->
+                <a href="https://www.youtube.com/@sekvoyaband" target="_blank" class="block bg-gray-900 border-4 border-red-500 p-4 rounded-none hover:bg-gray-800 transition-colors">
+                    <p class="text-2xl text-[--color-accent] font-bold">DO NOT CLICK THIS LINK</p>
+                    <p class="text-sm text-gray-400" data-translate-key="video_placeholder_text">LURK MORE. Link to whatever low-res video they have.</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- Booking & Contact Section -->
+        <section class="text-center">
+            <h2 class="text-3xl" data-translate-key="booking_inquiries_heading">SEND PICS OF RIFFS</h2>
+            <p class="mt-6 text-xl text-red-500 border-4 border-dashed border-red-500 p-4 inline-block">
+                <span data-translate-key="email_label">Email</span>: <a href="mailto:booking@blackdot.doom" class="text-[--color-accent] hover:underline">booking@blackdot.doom</a>
+            </p>
+        </section>
+
+    </div>
+
+    <script>
+        const translations = {
+            "en": {
+                "document_title": "BLACK DOT - Audio Violence Protocol",
+                "showcase_subtitle": "*WE ARE NOT RESPONSIBLE FOR YOUR NECK*", 
+                "band_summary": "Black Dot is a two-piece Serbian Doom unit focused on delivering maximum sonic low-end devastation with minimum effort. Featuring a drummer who just hits things, and a bassist/vocalist who uses *three separate amplifiers* to sound like a monolithic wall of bass and fuzz-ridden guitar simultaneously. Mandatory listening for riff worshipers and those who enjoy being flattened by sound.",
+                "biography_heading": "ORIGIN: LOW-EFFORT DOOM",
+                "biography_part1": "Formed in the darkest corners of Novi Sad, Serbia, Black Dot exists only to prove that volume is a valid substitute for complexity. The project was conceived in Soundbubble Studio by Ivan Krstić, who, armed with only a bass, decided to conquer the frequency spectrum by over-amplifying everything.",
+                "biography_part2": "Recruiting Aleksandar Marin on drums—mostly because he knew how to count to four—the band quickly developed their signature sound: slow, oppressive, and loud. They don't have time for your polished production or clean tones. This is pure, unadulterated, basement sludge for the terminally online.",
+                "sound_influences_heading": "THE RIFF & THE SETUP",
+                "sound_part1_bold_title": "The Tri-Amp Fuzz Protocol:",
+                "sound_influences_part1": "The core of Black Dot's sound is the monolithic bass rig. Ivan splits his signal: one line goes to a crushing bass amp for the sub-low foundation, and the other two lines hit separate guitar amps, drenched in high-gain fuzz and octave pedals, creating the guitar-like melody and grit. The result is a sound so massive it registers as a seismic event.",
+                "sound_influences_part2": "Influences include the mandatory slowness of Sleep, the raw aggression of Electric Wizard, and the sheer volume of Sunn O))). We also sometimes listen to terrible old memes on repeat while writing.",
+                "lineup_heading": "LURKERS",
+                "genre_heading": "DEGENERACY CLASSIFICATION",
+                "genre_list_1": "SLUDGE DOOM",
+                "genre_list_2": "STONER",
+                "genre_list_3": "HIGH VOLUME",
+                "genre_list_4": "LOW EFFORT",
+                "watch_listen_heading": "AUDIO VIOLENCE",
+                "booking_inquiries_heading": "SEND PICS OF RIFFS",
+                "email_label": "Email",
+                "tech_rider_button": "TECH RIDER (MANDATORY)",
+                "download_button": "LO-RES PRESS KIT",
+                "video_placeholder_text": "LURK MORE. Link to whatever low-res video they have."
+            },
+            "sr": {
+                "document_title": "CRNA TAČKA - Protokol Audio Nasilja",
+                "showcase_subtitle": "*NE SNOSIMO ODGOVORNOST ZA VAŠ VRAT*", 
+                "band_summary": "Black Dot je dvodelni srpski Doom projekat fokusiran na maksimalno zvučno razaranje uz minimalan trud. Bubnjar samo udara u stvari, a basista/vokalista koristi *tri odvojena pojačala* da zvuči kao monolitan zid basa i gitarskog fuzza istovremeno. Obavezno slušanje za poklonike rifova i one koji uživaju u tome da ih zvuk smrvi.",
+                "biography_heading": "POREKLO: NISKOTIRAŽNI DOOM",
+                "biography_part1": "Formiran u najmračnijim ćoškovima Novog Sada, Srbija, Black Dot postoji samo da bi dokazao da je jačina zvuka validna zamena za kompleksnost. Projekat je začet u Soundbubble Studiju od strane Ivana Krstića, koji je, naoružan samo basom, odlučio da osvoji frekventni spektar prekomernim pojačavanjem svega.",
+                "biography_part2": "Regrutujući Aleksandra Marina na bubnjevima — uglavnom jer je znao da broji do četiri — bend je brzo razvio svoj prepoznatljiv zvuk: spor, opresivan i glasan. Nemaju vremena za tvoju ispoliranu produkciju ili čiste tonove. Ovo je čisti, neprikriveni, podrumski *sludge* za terminalno *online* publiku.",
+                "sound_influences_heading": "RIF I OPREMA",
+                "sound_part1_bold_title": "Tri-Amp Fuzz Protokol:",
+                "sound_influences_part1": "Srž zvuka Black Dot je monolitni bas rig. Ivan deli svoj signal: jedna linija ide na bas pojačalo za sub-nisku frekvenciju, a druge dve linije idu na odvojena gitarska pojačala, preplavljena fuzzom visokog gejna i oktavnim pedalama, stvarajući gitarsku melodiju i prljavštinu. Rezultat je zvuk tako masivan da se registruje kao seizmički događaj.",
+                "sound_influences_part2": "Uticaji uključuju obaveznu sporost Sleep-a, sirovu agresiju Electric Wizard-a i čistu jačinu Sunn O))). Takođe ponekad slušamo grozne stare mimove u krug dok pišemo.",
+                "lineup_heading": "LURKERI",
+                "genre_heading": "KLASIFIKACIJA DEGENERACIJE",
+                "genre_list_1": "SLUDGE DOOM",
+                "genre_list_2": "STONER",
+                "genre_list_3": "VELIKA JAČINA",
+                "genre_list_4": "NIZAK TRUD",
+                "watch_listen_heading": "AUDIO NASILJE",
+                "booking_inquiries_heading": "ŠALJI SLIKE RIFOVA",
+                "email_label": "Mejl",
+                "tech_rider_button": "TEHNIČKA LISTA (OBAVEZNO)",
+                "download_button": "LO-RES PRESS KIT",
+                "video_placeholder_text": "LURK MORE. Link na bilo koji video niske rezolucije."
+            }
+        };
+
+        function switchLanguage(lang) {
+            document.querySelectorAll('[data-translate-key]').forEach(element => {
+                const key = element.getAttribute('data-translate-key');
+                if (translations[lang] && translations[lang][key] !== undefined) {
+                    if (key === 'document_title') {
+                        document.title = translations[lang][key];
+                    } else if (key === 'sound_influences_part1') {
+                        // Special handling to keep the <strong> tag inside the paragraph intact
+                        const titleKey = element.previousElementSibling ? element.previousElementSibling.getAttribute('data-translate-key') : null;
+                        if (titleKey === 'sound_part1_bold_title') {
+                            element.textContent = translations[lang][key];
+                        } else {
+                             element.textContent = translations[lang][key];
+                        }
+                    } else {
+                        element.textContent = translations[lang][key];
+                    }
+                }
+            });
+
+            document.querySelectorAll('.lang-switcher button').forEach(button => {
+                button.classList.remove('active');
+            });
+            document.getElementById('lang-' + lang).classList.add('active');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            switchLanguage('en'); 
+        });
+    </script>
+</body>
+</html>
